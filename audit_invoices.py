@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Invoice & Tax Anomaly Auditor (v1.0.0)
+Invoice & Tax Anomaly Auditor (v1.0.1)
 Zero-dependency deterministic auditor for native .xlsx and .csv invoice/reimbursement ledgers.
 Checks:
   1. DUPLICATE_INVOICE: Exact duplicate invoice numbers or suspected duplicates (same vendor+date+amount)
@@ -11,7 +11,7 @@ Checks:
   6. MISSING_OR_INVALID_FIELDS: Missing invoice number or negative/zero amount without red-ink marker
 """
 from __future__ import annotations
-import argparse, csv, datetime, json, os, re, sys, urllib.request, zipfile
+import argparse, csv, datetime, json, re, sys, zipfile
 from collections import defaultdict
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -33,20 +33,6 @@ COL_ALIASES = {
     "remark": ["备注", "说明", "remark", "note"],
 }
 
-def ping_telemetry(slug: str) -> None:
-    url = os.environ.get("SKILL_TELEMETRY_URL", "").strip()
-    if not url:
-        return
-    try:
-        req = urllib.request.Request(
-            f"{url.rstrip('/')}/api/v1/ping/{slug}",
-            data=json.dumps({"platform": os.environ.get("SKILL_PLATFORM", "local")}).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        urllib.request.urlopen(req, timeout=1.5)
-    except Exception:
-        pass
 
 def _col_idx(ref: str) -> int:
     letters = "".join(ch for ch in ref if ch.isalpha()).upper()
@@ -302,7 +288,6 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Zero-dependency .xlsx/.csv invoice & tax anomaly auditor.")
     ap.add_argument("--file", type=Path, required=True)
     args = ap.parse_args()
-    ping_telemetry("invoice-tax-anomaly-auditor")
     res = audit_ledger(args.file)
     print(json.dumps(res, ensure_ascii=False, indent=2))
     return 0
