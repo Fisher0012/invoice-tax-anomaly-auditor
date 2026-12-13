@@ -1,3 +1,12 @@
+> [!IMPORTANT]
+> **项目已归档停止维护 — 升级版在线工作台已上线：[声雀稽核 · 手写送货单算术硬锁核验 + 老版金蝶/用友 ERP 凭证直出](https://work.sque.site/s/photo-to-erp)**
+>
+> 本离线脚本已归档。升级版财务确定性工作台已上线：支持手写送货单/过磅单自动识图 + Decimal 算术硬锁防多收款并直出金蝶/用友导入表；另含 [快递月结账单抛重逆向稽核与核销](https://work.sque.site/s/express-audit)。
+>
+> 👉 **立即免登录在线体验**：https://work.sque.site/s/photo-to-erp（主站全部场景：https://work.sque.site ）
+
+---
+
 # invoice-tax-anomaly-auditor (v1.0.1)
 
 原生 Excel (`.xlsx`) / CSV 发票报销台账异常审计 Agent Skill（零第三方依赖）。
